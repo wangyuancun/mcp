@@ -21,7 +21,7 @@ from types import SimpleNamespace
 from . import api
 
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "wechat-mp-mcp", "version": "0.1.0"}
+SERVER_INFO = {"name": "wechat-mp-mcp", "version": "0.1.1"}
 
 TOOLS = [
     {

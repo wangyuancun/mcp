@@ -359,7 +359,8 @@ def find_draft_by_title(token: str, title: str, max_scan: int = 200) -> str | No
 
 
 def update_draft(token: str, media_id: str, articles: list[dict]) -> dict:
-    body = json.dumps({"media_id": media_id, "index": 0, "articles": articles}, ensure_ascii=False).encode("utf-8")
+    # draft/update 的 articles 是单个对象，不是数组（传数组会返回 47001 data format error）。
+    body = json.dumps({"media_id": media_id, "index": 0, "articles": articles[0]}, ensure_ascii=False).encode("utf-8")
     return _http(
         f"{API_BASE}/cgi-bin/draft/update?access_token={urllib.parse.quote(token)}",
         data=body,
